@@ -1,0 +1,129 @@
+:root{
+  --bg: #e7e3dc; /* beige-gray */
+  --glass: rgba(255,255,255,0.55);
+  --glass-2: rgba(255,255,255,0.18);
+  --card: rgba(255,255,255,0.6);
+  --muted: #5b5b5b;
+  --text: #111217;
+  --accent: #0ea5e9;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(15,18,20,0.08);
+}
+
+/* Reset & base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: url('background7.jpg') center/cover fixed no-repeat, var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+
+/* Container */
+.container{width:min(1150px,92%);margin-inline:auto}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0.35));backdrop-filter: blur(6px);border-bottom:1px solid rgba(0,0,0,0.06)}
+.site-header.small{padding:.5rem 0}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--text)}
+.brand-logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#22d3ee);display:block;object-fit:contain;padding:6px}
+.brand-name{font-family:'Cinzel', serif; font-weight:700; letter-spacing:1px}
+
+/* Nav */
+.nav-links{display:flex;align-items:center;gap:1rem}
+.nav-links a{color:var(--text);text-decoration:none;font-weight:600;padding:.4rem .6rem;border-radius:8px}
+.nav-links a.btn{background:transparent}
+.btn{display:inline-block;padding:.6rem 1rem;border-radius:999px;text-decoration:none;font-weight:700}
+.btn.primary{background:linear-gradient(135deg,var(--accent),#22d3ee);color:#fff;box-shadow:var(--shadow)}
+.btn.ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--text)}
+
+/* Hero */
+.hero{padding:4rem 0 6rem;position:relative;overflow:visible}
+.hero-inner{display:grid;grid-template-columns:1fr 360px;gap:2rem;align-items:center;position: relative;
+  z-index: 10; /* always above orbs */}
+.badge{display:inline-block;padding:.35rem .7rem;border-radius:999px;background:rgba(14,165,233,0.12);color:rgb(0, 0, 0); font-weight:700;margin-bottom:.9rem}
+h1{font-family:'Cinzel',serif;font-size:2.6rem;margin:.2rem 0}
+.lead{color:var(--muted);max-width:56ch}
+
+/* Orbs (floating decorative) */
+.orb{position:absolute;border-radius:50%;filter:blur(18px);opacity:.7;pointer-events:none;  z-index: -0; /* FIX: always behind text */}
+.orb-1{width:240px;height:240px;left:6%;top:10%;background:radial-gradient(circle at 30% 30%, rgba(34,211,238,.55), rgba(14,165,233,.22) 60%, transparent 70%);animation:float 8s ease-in-out infinite}
+.orb-2{width:320px;height:320px;right:8%;top:-10%;background:radial-gradient(circle at 30% 30%, rgba(255,230,160,.35), rgba(255,210,120,.16) 60%, transparent 70%);animation:float 10s ease-in-out infinite}
+.orb-3{width:160px;height:160px;right:30%;top:18%;background:radial-gradient(circle at 30% 30%, rgba(200,200,200,.25), rgba(255,255,255,0) 60%);animation:float 11s ease-in-out infinite}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-18px)}100%{transform:translateY(0)}}
+
+/* Grid helpers */
+.grid{display:grid;gap:1.25rem}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+
+/* Glass card style */
+.glass{background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0.32)); border-radius:var(--radius); padding:1.2rem; box-shadow:var(--shadow); border:1px solid rgba(255,255,255,0.35); backdrop-filter: blur(8px)}
+.card img{display:block;width:100%;height:auto;border-radius:8px;object-fit:cover}
+.card h3{margin:0 0 .4rem}
+
+/* Section spacing */
+.section{padding:3.2rem 0}
+.section.alt{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);}
+.section-title{font-family:'Cinzel',serif;font-size:1.8rem;margin-bottom:.6rem}
+.section-sub{color:var(--muted);margin-bottom:1rem}
+
+/* Steps */
+.step{display:flex;gap:1rem;align-items:flex-start}
+.step-num{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),#22d3ee);color:#fff;font-weight:800}
+
+/* Pricing */
+.price{font-size:1.4rem;font-weight:800;margin:.6rem 0;color:var(--text)}
+.sample figcaption{margin-top:.6rem;color:var(--muted);font-size:.95rem}
+
+/* Testimonials */
+blockquote{margin:0;padding:1rem;border-left:3px solid rgba(14,165,233,0.12);font-style:normal}
+
+/* FAQ details */
+details{padding:1rem;border-radius:10px;border:1px solid rgba(0,0,0,0.06);margin-top:.7rem}
+
+/* Contact & footer */
+.contact{padding-bottom:4rem}
+.site-footer{padding:1.2rem 0;background:transparent;color:var(--muted);border-top:1px solid rgba(0,0,0,0.06)}
+
+/* Auth page */
+.auth-hero{min-height:calc(100vh - 84px);display:grid;align-items:center;padding:3rem 0;position:relative}
+.auth-inner{display:grid;grid-template-columns:1fr;place-items:center}
+.auth-card{max-width:420px;margin-inline:auto;padding:1.6rem;text-align:left}
+.auth-card h2{text-align:center;margin-top:0}
+.auth-card label{display:block;margin:0.6rem 0}
+.auth-card input{width:100%;padding:.8rem;border-radius:8px;border:1px solid rgba(0,0,0,0.06)}
+
+/* small helpers */
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.row-between{display:flex;justify-content:space-between;align-items:center}
+
+/* reveal animation */
+[data-animate]{opacity:0;transform:translateY(16px);transition:all .6s cubic-bezier(.2,.9,.3,1)}
+[data-animate].in{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:1.2rem;padding-top:1rem}
+  .nav-links{display:none}
+  .brand-name{font-size:1rem}
+}
+/* Fix for invisible elements if JS fails */
+[data-animate] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+/* Make sure all text/content is above the orb glow */
+.hero-inner,
+.hero-left,
+.hero-right,
+.site-header {
+  position: relative;
+  z-index: 10;  /* content layer */
+}
